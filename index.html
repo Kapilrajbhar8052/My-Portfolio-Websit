@@ -1,0 +1,988 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kapil Rajbhar — Creative Developer</title>
+  <meta name="description"
+    content="Creative developer specializing in custom web interfaces, motion design, and interactive applications. Discover my work and expertise.">
+  <meta name="theme-color" content="#0a0a0a">
+
+  <!-- TODO: replace with your actual deployed site URL -->
+  <link rel="canonical" href="https://your-portfolio-domain.com/">
+
+  <!-- TODO: add a real favicon file at assets/images/favicon.ico (or .png/.svg) -->
+  <link rel="icon" href="assets/images/favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+  <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Kapil Rajbhar — Creative Developer">
+  <meta property="og:description"
+    content="Creative developer specializing in custom web interfaces, motion design, and interactive applications. Discover my work and expertise.">
+  <!-- TODO: replace with a real Open Graph preview image (ideally 1200x630px) -->
+  <meta property="og:image" content="assets/images/og-cover.png">
+  <meta property="og:url" content="https://your-portfolio-domain.com/">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Kapil Rajbhar — Creative Developer">
+  <meta name="twitter:description"
+    content="Creative developer specializing in custom web interfaces, motion design, and interactive applications.">
+  <meta name="twitter:image" content="assets/images/og-cover.png">
+
+  <!-- Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Kapil Rajbhar",
+    "jobTitle": "Full Stack Developer",
+    "url": "https://your-portfolio-domain.com/",
+    "sameAs": [
+      "https://github.com/your-username",
+      "https://www.linkedin.com/in/kapil-rajbhar-40593b3b9/",
+      "https://www.instagram.com/kapil.rajwanshi/"
+    ]
+  }
+  </script>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- external dependencies -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+  <!-- spline-viewer is loaded conditionally via script.js to skip heavy 3D on mobile/low-end devices -->
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Preloader Background -->
+  <div class="intro-bg" id="intro-bg"></div>
+
+  <!-- Name Assembly Preloader Layer (Settles at bottom, splits on scroll) -->
+  <div class="name-layer" id="name-layer">
+    <div class="preloader-content" id="preloader-content">
+      <div id="preloader-logo">K</div>
+      <span id="preloader-luke">apil</span>
+      <span id="preloader-baffait"> Rajbhar</span>
+      <span id="preloader-dot">.</span>
+    </div>
+  </div>
+
+  <!-- Dual-layer Page Transition Overlays -->
+  <div class="transition-panel" id="transition-panel">
+    <div class="t-panel-dark" id="t-panel-dark"></div>
+    <div class="t-panel-red" id="t-panel-red"></div>
+  </div>
+
+  <!-- Main Scroll Wrapper -->
+  <div class="scroll-wrap" id="scroll-wrap">
+
+    <!-- 1. HERO SECTION -->
+    <section class="hero" id="hero">
+      <canvas class="hero-canvas" id="hero-canvas"></canvas>
+      <div class="spline-container" id="spline-container">
+        <!-- spline-viewer injected dynamically by script.js on capable devices -->
+      </div>
+
+      <div class="hero-content">
+        <div class="hero-status-widget" id="hero-status-widget">
+          <span class="status-dot"></span>
+          <span class="status-text">Available for work / Mumbai, IN</span>
+        </div>
+
+        <div class="hero-tagline" id="hero-tagline">
+          Creative coder, <span class="other-accent">I give life</span> to ideas,<br>
+          between motion, detail, and emotion.
+        </div>
+
+        <!-- <div class="hero-ctas" id="hero-ctas">
+          <a class="cta-btn primary magnetic" href="#projects">
+            <span>View My Work</span>
+            <div class="cta-btn-bg"></div>
+          </a>
+          <a class="cta-btn secondary magnetic" href="#contact">
+            <span>Hire Me</span>
+            <div class="cta-btn-bg"></div>
+          </a>
+        </div> -->
+
+        <div class="scroll-indicator magnetic" id="scroll-indicator">
+          <span class="scroll-indicator-text">Scroll Down</span>
+          <svg class="scroll-indicator-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 5v14M19 12l-7 7-7-7" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </div>
+
+        <div class="hero-line" id="hero-line"></div>
+        <div class="hero-bar" id="hero-bar">
+          <div class="hero-bar-left">
+            <span class="chr-hover" data-chr="🡺V1.0"></span>
+          </div>
+          <nav class="hero-bar-center" aria-label="Social links">
+            <!-- TODO: replace with your actual GitHub profile URL -->
+            <a class="chr-hover magnetic" data-chr="GitHub" href="https://github.com/your-username" target="_blank"
+              rel="noopener noreferrer" aria-label="GitHub"></a>
+            <span class="sep" aria-hidden="true">/</span>
+            <a class="chr-hover magnetic" data-chr="LinkedIn"
+              href="https://www.linkedin.com/in/kapil-rajbhar-40593b3b9/" target="_blank" rel="noopener noreferrer"
+              aria-label="LinkedIn"></a>
+            <span class="sep" aria-hidden="true">/</span>
+            <a class="chr-hover magnetic" data-chr="Instagram" href="https://www.instagram.com/kapil.rajwanshi/"
+              target="_blank" rel="noopener noreferrer" aria-label="Instagram"></a>
+          </nav>
+          <nav class="hero-bar-right" aria-label="Main navigation">
+            <a class="chr-hover magnetic" data-chr="Work" href="#projects" data-page-link="work" aria-label="Work"></a>
+            <a class="chr-hover magnetic" data-chr="Info" href="#about" data-page-link="info" aria-label="Info"></a>
+            <a class="chr-hover magnetic" data-chr="Contact" href="#contact" data-page-link="contact"
+              aria-label="Contact"></a>
+          </nav>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- 2. SCROLL REVEAL IMAGE SEQUENCE -->
+  <div class="reveal-image-wrap" id="reveal-image-wrap">
+    <canvas class="reveal-image reveal-seq" id="reveal-canvas"></canvas>
+    <div class="reveal-frame reveal-seq">
+      <span class="reveal-corner tl"></span>
+      <span class="reveal-corner tr"></span>
+      <span class="reveal-corner bl"></span>
+      <span class="reveal-corner br"></span>
+    </div>
+    <div class="reveal-overlay" id="reveal-overlay"></div>
+    <p class="reveal-phrase" id="reveal-phrase">Basically, I make websites.</p>
+  </div>
+
+  <!-- 3. SCROLL CONTENT AREA -->
+  <section class="section-after" id="section-after" tabindex="-1">
+    <span id="main-content" class="sr-only"></span>
+
+    <!-- ABOUT SECTION -->
+    <div class="about" id="about">
+      <div class="about-text" id="about-text">
+        As a <span class="other-accent">Full Stack Developer</span>, I build custom web experiences, blending technical
+        precision with <span class="other-accent">creative vision</span>.
+      </div>
+      <div class="about-sub" id="about-sub">
+        I'm Kapil Rajbhar. Creative coder, I am a Full Stack Developer based in Mumbai, producing memorable digital
+        experiences, always looking for a symbiosis between art and information.
+      </div>
+      <div class="about-btn">
+        <a class="chr-hover magnetic" data-chr="Contact me🞣" href="#contact" data-page-link="contact"
+          aria-label="Contact me"></a>
+        <!-- TODO: replace href="#" with path to your actual CV PDF, e.g. assets/Kapil_Rajbhar_CV.pdf -->
+        <a class="cv-btn magnetic" href="#" download id="download-cv-btn" aria-label="Download CV">
+          <span>Download CV</span>
+          <svg class="cv-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3" stroke-linecap="round"
+              stroke-linejoin="round" />
+          </svg>
+        </a>
+      </div>
+      <div class="about-version">
+        <svg style="width: 1.25em; height: 1.25em; vertical-align: -0.25em;" viewBox="0 0 84 85" fill="currentColor"
+          xmlns="http://www.w3.org/2000/svg">
+          <path d="M11 38H54L37 21H51L73 43L51 65H37L54 48H11Z" />
+        </svg>V1.0
+      </div>
+
+      <!-- Statistics Grid -->
+      <div class="stats-grid" id="stats-grid">
+        <div class="stat-card">
+          <div class="stat-num" data-target="15">0</div>
+          <div class="stat-label">Projects Completed</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num" data-target="2">0</div>
+          <div class="stat-label">Years Experience</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num" data-target="10">0</div>
+          <div class="stat-label">Technologies Mastered</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num" data-target="100">0</div>
+          <div class="stat-label">Client Satisfaction (%)</div>
+        </div>
+      </div>
+
+      <!-- Experience & Education Split Timelines -->
+      <div class="timeline-section" id="timeline-section">
+        <div class="timeline-container">
+          <h3 class="timeline-title">Experience</h3>
+          <div class="timeline-wrapper">
+            <div class="timeline-item">
+              <span class="timeline-dot"></span>
+              <div class="timeline-content">
+                <span class="timeline-date">2024 - Present</span>
+                <h4 class="timeline-item-title">Creative Web Developer</h4>
+                <p class="timeline-item-sub">Freelance & Open Source</p>
+                <p class="timeline-item-desc">Crafting premium, interactive frontend applications with advanced CSS,
+                  WebGL/Three.js, and custom animations.</p>
+              </div>
+            </div>
+            <div class="timeline-item">
+              <span class="timeline-dot"></span>
+              <div class="timeline-content">
+                <span class="timeline-date">2023 - 2024</span>
+                <h4 class="timeline-item-title">Full Stack Intern</h4>
+                <p class="timeline-item-sub">Techvantage Solutions</p>
+                <p class="timeline-item-desc">Developed REST APIs, optimized SQL/NoSQL databases, and built interactive
+                  dashboards using React and Express.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="timeline-container">
+          <h3 class="timeline-title">Education</h3>
+          <div class="timeline-wrapper">
+            <div class="timeline-item">
+              <span class="timeline-dot"></span>
+              <div class="timeline-content">
+                <span class="timeline-date">2021 - 2024</span>
+                <h4 class="timeline-item-title">B.Sc. in Computer Science</h4>
+                <p class="timeline-item-sub">Mumbai University</p>
+                <p class="timeline-item-desc">Studied Core Computer Science subjects, Software Engineering, Algorithms,
+                  Database Management Systems, and Web Technologies.</p>
+              </div>
+            </div>
+            <div class="timeline-item">
+              <span class="timeline-dot"></span>
+              <div class="timeline-content">
+                <span class="timeline-date">2019 - 2021</span>
+                <h4 class="timeline-item-title">HSC (Higher Secondary)</h4>
+                <p class="timeline-item-sub">Science Stream</p>
+                <p class="timeline-item-desc">Focused on Physics, Chemistry, Mathematics, and Computer Science
+                  fundamentals.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Fun Facts & Hobbies -->
+      <div class="hobbies-section" id="hobbies-section">
+        <h3 class="hobbies-title">Beyond Coding</h3>
+        <div class="hobbies-grid">
+          <div class="hobby-card">
+            <div class="hobby-icon">📸</div>
+            <h4 class="hobby-card-title">Photography</h4>
+            <p class="hobby-card-desc">Capturing street photography, urban details, and light plays in Mumbai.</p>
+          </div>
+          <div class="hobby-card">
+            <div class="hobby-icon">🎮</div>
+            <h4 class="hobby-card-title">Gaming</h4>
+            <p class="hobby-card-desc">Passionate about storytelling and beautiful art direction in video games.</p>
+          </div>
+          <div class="hobby-card">
+            <div class="hobby-icon">🎨</div>
+            <h4 class="hobby-card-title">UI Design</h4>
+            <p class="hobby-card-desc">Obsessed with sleek typography, clean layouts, and dark interfaces.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="about-photo-wrap" id="about-photo-wrap">
+        <div class="about-photo-container">
+          <img class="about-photo" src="assets/images/about_portrait.png" alt="Kapil Rajbhar" decoding="async"
+            loading="lazy">
+        </div>
+      </div>
+    </div>
+
+    <!-- PROJECTS SECTION -->
+    <div class="projects" id="projects">
+      <!-- Winding snake background line -->
+      <svg class="fluid-line-svg" id="fluid-line-svg" viewBox="0 0 1400 1400" preserveAspectRatio="xMidYMid slice">
+        <path class="fluid-line" id="fluid-line" d="
+          M -80,0
+          C 300,-20  600,150  540,400
+          C 490,650   0,655    300,1050
+          C 600,1385 650,1250 850,1200
+          C 1050,1150 1350,1250 1540,1300
+        " />
+      </svg>
+      <div class="projects-inner">
+        <div class="projects-list" id="projects-list">
+          <div class="proj-item" data-id="ecommerce" data-img="assets/images/GroceryShop.png" data-date="01 2025">
+            E-Commerce Platform</div>
+          <div class="proj-item" data-id="threedim" data-img="assets/images/Aura Shop.png" data-date="02 2025">
+            Aura Shop</div>
+          <div class="proj-item" data-id="grocery" data-img="assets/images/GroceryShop.png" data-date="03 2025">
+            GroceryShop</div>
+          <div class="proj-item" data-id="spotify" data-img="assets/images/Spotify clone.png" data-date="04 2025">
+            Spotify Music</div>
+          <div class="proj-item" data-id="shoes" data-img="assets/images/Chat-Web.png" data-date="05 2025">
+            Chat Web </div>
+          <div class="proj-item" data-id="todo" data-img="assets/images/Celling Fan.png" data-date="06 2025">
+            Celling Fan</div>
+          <div class="proj-item" data-id="weather" data-img="assets/images/project_healthcare.png" data-date="07 2025">
+            Weather App</div>
+          <div class="proj-item" data-id="ragbot" data-img="assets/images/Health Mangement.png" data-date="08 2025">
+            Health Management System </div>
+          <div class="proj-item" data-id="healthcare" data-img="assets/images/Hand Tracking Dwaing.png" data-date="09 2025"> 
+            Hand Tracking Drawing</div>
+          <div class="proj-item" data-id="drawing" data-img="assets/images/Varma Medical store.png" data-date="10 2025">
+            Verma Medical store</div>
+          <div class="proj-item" data-id="search" data-img="assets/images/Smart search.png" data-date="11 2025">
+            Smart Search</div>
+          <div class="proj-item" data-id="resumbuild" data-img="assets/images/Resum build.png" data-date="11 2025">
+            Resum Build</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. PINNED 3D CYLINDER GALLERY (Circle Gallery) -->
+  <section class="circle-gallery" id="circle-gallery">
+    <div class="circle-gallery-pin" id="circle-gallery-pin">
+      <img class="cg-img" src="assets/images/GroceryShop.png" alt="E-Commerce" width="3000" height="2250"
+        loading="lazy">
+      <img class="cg-img" src="assets/images/Aura Shop.png" alt="AuraShop" width="3000" height="2250"
+        loading="lazy">
+      <img class="cg-img" src="assets/images/GroceryShop.png" alt="GroceryShop" width="1333" height="1000"
+        loading="lazy">
+      <img class="cg-img" src="assets/images/Spotify clone.png" alt="Spotify" width="2667" height="2000"
+        loading="lazy">
+      <img class="cg-img" src="assets/images/Chat-Web.png" alt="Chat Web" width="2667" height="2000"
+        loading="lazy">
+      <img class="cg-img" src="assets/images/Celling Fan.png" alt="Celling Fan" width="2667" height="2000"
+        loading="lazy">
+      <img class="cg-img" src="assets/images/Health Mangement.png" alt="Health Management System" width="2667"
+        height="2000" loading="lazy">
+      <img class="cg-img" src="assets/images/Hand Tracking Dwaing.png" alt="Hand Tracking Drawing" width="2667"
+        height="2000" loading="lazy">
+      <img class="cg-img" src="assets/images/Varma Medical store.png" alt="Varma Medical Store" width="2667"
+        height="2000" loading="lazy">
+      <img class="cg-img" src="assets/images/Smart search.png" alt="Smart Search System" width="2667"
+        height="2000" loading="lazy">
+      <img class="cg-img" src="assets/images/Resum build.png" alt="Resume Builder" width="2667"
+        height="2000" loading="lazy">
+      <p class="cg-phrase" id="cg-phrase">Every project is an opportunity to <span class="other-accent">learn</span>, to
+        <span class="other-accent">experiment</span>, and to push my limits.
+      </p>
+    </div>
+  </section>
+
+  <!-- 5. EXPERTISE SECTION (Skills) -->
+  <section class="skills" id="skills">
+    <div class="skills-inner">
+      <div class="skills-left">
+        <div class="skills-subtitle">Expertise</div>
+        <div class="skills-text">
+          Developer based in Mumbai, passionate about crafting custom web products and animations.
+        </div>
+        <div class="skills-separator"></div>
+        <div>
+          <a class="skills-contact chr-hover" data-chr="Contact me🞣" href="#contact" data-page-link="contact"
+            aria-label="Contact me"></a>
+        </div>
+        <div class="skills-arrow" id="skills-arrow">
+          <svg style="width: 1.25em; height: 1.25em; vertical-align: -0.25em;" viewBox="0 0 84 85" fill="currentColor"
+            xmlns="http://www.w3.org/2000/svg">
+            <path d="M11 38H54L37 21H51L73 43L51 65H37L54 48H11Z" />
+          </svg>
+        </div>
+      </div>
+      <div class="skills-right" id="skills-right">
+        <!-- Frontend Accordion -->
+        <div class="skill-group open" data-group="frontend">
+          <div class="skill-header">
+            <span class="skill-header-title">Frontend skills</span>
+            <span class="skill-header-icon"></span>
+          </div>
+          <div class="skill-body">
+            <div class="skill-body-inner">
+              <div class="skill-bar-item">
+                <div class="skill-bar-info">
+                  <span class="skill-bar-name">HTML & CSS</span>
+                  <span class="skill-bar-percent" data-val="95">0%</span>
+                </div>
+                <div class="skill-bar-bg">
+                  <div class="skill-bar-fill"></div>
+                </div>
+              </div>
+              <div class="skill-bar-item">
+                <div class="skill-bar-info">
+                  <span class="skill-bar-name">JavaScript (ES6+)</span>
+                  <span class="skill-bar-percent" data-val="90">0%</span>
+                </div>
+                <div class="skill-bar-bg">
+                  <div class="skill-bar-fill"></div>
+                </div>
+              </div>
+              <div class="skill-bar-item">
+                <div class="skill-bar-info">
+                  <span class="skill-bar-name">React.js</span>
+                  <span class="skill-bar-percent" data-val="85">0%</span>
+                </div>
+                <div class="skill-bar-bg">
+                  <div class="skill-bar-fill"></div>
+                </div>
+              </div>
+              <div class="skill-bar-item">
+                <div class="skill-bar-info">
+                  <span class="skill-bar-name">Tailwind CSS</span>
+                  <span class="skill-bar-percent" data-val="90">0%</span>
+                </div>
+                <div class="skill-bar-bg">
+                  <div class="skill-bar-fill"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Backend Accordion -->
+        <div class="skill-group" data-group="backend">
+          <div class="skill-header">
+            <span class="skill-header-title">Backend skills</span>
+            <span class="skill-header-icon"></span>
+          </div>
+          <div class="skill-body">
+            <div class="skill-body-inner">
+              <div class="skill-bar-item">
+                <div class="skill-bar-info">
+                  <span class="skill-bar-name">Node.js & Express</span>
+                  <span class="skill-bar-percent" data-val="80">0%</span>
+                </div>
+                <div class="skill-bar-bg">
+                  <div class="skill-bar-fill"></div>
+                </div>
+              </div>
+              <div class="skill-bar-item">
+                <div class="skill-bar-info">
+                  <span class="skill-bar-name">Python & FastAPI</span>
+                  <span class="skill-bar-percent" data-val="75">0%</span>
+                </div>
+                <div class="skill-bar-bg">
+                  <div class="skill-bar-fill"></div>
+                </div>
+              </div>
+              <div class="skill-bar-item">
+                <div class="skill-bar-info">
+                  <span class="skill-bar-name">SQL & NoSQL (MongoDB, Postgres)</span>
+                  <span class="skill-bar-percent" data-val="80">0%</span>
+                </div>
+                <div class="skill-bar-bg">
+                  <div class="skill-bar-fill"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Tools Accordion -->
+        <div class="skill-group" data-group="tools">
+          <div class="skill-header">
+            <span class="skill-header-title">Tools & software</span>
+            <span class="skill-header-icon"></span>
+          </div>
+          <div class="skill-body">
+            <div class="skill-body-inner">
+              <div class="skill-bar-item">
+                <div class="skill-bar-info">
+                  <span class="skill-bar-name">Git & GitHub</span>
+                  <span class="skill-bar-percent" data-val="90">0%</span>
+                </div>
+                <div class="skill-bar-bg">
+                  <div class="skill-bar-fill"></div>
+                </div>
+              </div>
+              <div class="skill-bar-item">
+                <div class="skill-bar-info">
+                  <span class="skill-bar-name">VS Code & Linux Terminal</span>
+                  <span class="skill-bar-percent" data-val="85">0%</span>
+                </div>
+                <div class="skill-bar-bg">
+                  <div class="skill-bar-fill"></div>
+                </div>
+              </div>
+              <div class="skill-bar-item">
+                <div class="skill-bar-info">
+                  <span class="skill-bar-name">Docker & DevOps</span>
+                  <span class="skill-bar-percent" data-val="70">0%</span>
+                </div>
+                <div class="skill-bar-bg">
+                  <div class="skill-bar-fill"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Languages Accordion -->
+        <div class="skill-group" data-group="languages">
+          <div class="skill-header">
+            <span class="skill-header-title">Languages</span>
+            <span class="skill-header-icon"></span>
+          </div>
+          <div class="skill-body">
+            <div class="skill-body-inner">
+              <div class="skill-bar-item">
+                <div class="skill-bar-info">
+                  <span class="skill-bar-name">JavaScript & TypeScript</span>
+                  <span class="skill-bar-percent" data-val="90">0%</span>
+                </div>
+                <div class="skill-bar-bg">
+                  <div class="skill-bar-fill"></div>
+                </div>
+              </div>
+              <div class="skill-bar-item">
+                <div class="skill-bar-info">
+                  <span class="skill-bar-name">Python</span>
+                  <span class="skill-bar-percent" data-val="75">0%</span>
+                </div>
+                <div class="skill-bar-bg">
+                  <div class="skill-bar-fill"></div>
+                </div>
+              </div>
+              <div class="skill-bar-item">
+                <div class="skill-bar-info">
+                  <span class="skill-bar-name">English</span>
+                  <span class="skill-bar-percent" data-val="85">0%</span>
+                </div>
+                <div class="skill-bar-bg">
+                  <div class="skill-bar-fill"></div>
+                </div>
+              </div>
+              <div class="skill-bar-item">
+                <div class="skill-bar-info">
+                  <span class="skill-bar-name">Hindi (Native)</span>
+                  <span class="skill-bar-percent" data-val="100">0%</span>
+                </div>
+                <div class="skill-bar-bg">
+                  <div class="skill-bar-fill"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tech Logo Grid -->
+        <div class="tech-logo-grid">
+          <h4 class="skills-mini-title">Technologies I Use</h4>
+          <div class="logo-grid-wrapper">
+            <div class="logo-item" title="React" data-color="#61dafb">React</div>
+            <div class="logo-item" title="Node.js" data-color="#68a063">Node</div>
+            <div class="logo-item" title="Python" data-color="#3776ab">Python</div>
+            <div class="logo-item" title="TypeScript" data-color="#3178c6">TS</div>
+            <div class="logo-item" title="Next.js" data-color="#ffffff">Next</div>
+            <div class="logo-item" title="Tailwind CSS" data-color="#38bdf8">Tailwind</div>
+            <div class="logo-item" title="Git" data-color="#f05032">Git</div>
+            <div class="logo-item" title="Docker" data-color="#2496ed">Docker</div>
+            <div class="logo-item" title="MongoDB" data-color="#4db33d">Mongo</div>
+            <div class="logo-item" title="PostgreSQL" data-color="#336791">Postgres</div>
+          </div>
+        </div>
+
+        <!-- Tag Cloud -->
+        <div class="tech-tag-cloud">
+          <h4 class="skills-mini-title">Concepts & Libraries</h4>
+          <div class="tag-cloud-wrapper">
+            <span class="tag-item">GSAP</span>
+            <span class="tag-item">Three.js</span>
+            <span class="tag-item">WebGL</span>
+            <span class="tag-item">Supabase</span>
+            <span class="tag-item">REST APIs</span>
+            <span class="tag-item">Lenis Scroll</span>
+            <span class="tag-item">UI/UX</span>
+            <span class="tag-item">FastAPI</span>
+            <span class="tag-item">Vite</span>
+            <span class="tag-item">Responsive Design</span>
+            <span class="tag-item">Git Workflow</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. CONTACT SECTION -->
+  <div class="contact-bg" id="contact-bg"></div>
+  <div class="contact-blob-wrap" id="contact-blob-wrap">
+    <div class="contact-blob" id="contact-blob"></div>
+  </div>
+  <section class="contact" id="contact">
+    <div class="contact-pin" id="contact-pin">
+      <div class="contact-title" id="contact-title">Contact</div>
+
+      <div class="contact-dispo" id="contact-dispo">
+        <p>Available for <span class="other-accent">internships</span> starting soon. Excited to join creative teams and
+          build cool things.</p>
+      </div>
+
+      <div class="contact-frame" id="contact-frame" aria-hidden="true">
+        <video class="contact-frame-img" id="contact-frame-img" autoplay loop muted playsinline>
+          <source src="assets/videos/contact_video_1.mp4" type="video/mp4">
+        </video>
+        <span class="frame-corner tl"></span>
+        <span class="frame-corner tr"></span>
+        <span class="frame-corner bl"></span>
+        <span class="frame-corner br"></span>
+      </div>
+
+      <div class="contact-dispo" id="contact-dispo-2">
+        <p>Open for <span class="other-accent">freelance work</span>. Let's collaborate to make your digital concepts
+          reality.</p>
+      </div>
+
+      <div class="contact-frame" id="contact-frame-2" aria-hidden="true">
+        <video class="contact-frame-img" id="contact-frame-img-2" autoplay loop muted playsinline>
+          <source src="assets/videos/contact_video_2.mp4" type="video/mp4">
+        </video>
+        <span class="frame-corner tl"></span>
+        <span class="frame-corner tr"></span>
+        <span class="frame-corner bl"></span>
+        <span class="frame-corner br"></span>
+      </div>
+
+      <div class="contact-bottom" id="contact-bottom">
+        <nav class="contact-socials" id="contact-socials" aria-label="Social networks">
+          <!-- TODO: replace with your actual GitHub profile URL -->
+          <a class="chr-hover" data-chr-contact="GitHub" href="https://github.com/your-username" target="_blank"
+            rel="noopener noreferrer" aria-label="GitHub"></a>
+          <a class="chr-hover" data-chr-contact="LinkedIn" href="https://www.linkedin.com/in/kapil-rajbhar-40593b3b9/"
+            target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"></a>
+          <a class="chr-hover" data-chr-contact="Instagram" href="https://www.instagram.com/kapil.rajwanshi/"
+            target="_blank" rel="noopener noreferrer" aria-label="Instagram"></a>
+        </nav>
+        <a class="contact-mail" id="contact-mail" href="mailto:kapilrajbhar@email.com">kapilrajbhar@email.com</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. FOOTER SECTION -->
+  <div class="footer-transition" id="footer-transition"></div>
+  <footer class="footer" id="footer">
+    <div class="footer-content" id="footer-content">
+      <div class="footer-top">
+        <div class="footer-top-col">
+          <!-- TODO: replace with your actual email address -->
+          <a class="chr-hover footer-mail" data-chr-footer="your.email@example.com" href="mailto:your.email@example.com"
+            aria-label="Email me"></a>
+          <span class="chr-hover footer-date" data-chr-footer="© 2026"></span>
+        </div>
+        <nav class="footer-top-col" aria-label="Socials">
+          <!-- TODO: replace with your actual GitHub profile URL -->
+          <a class="chr-hover" data-chr-footer="GitHub" href="https://github.com/your-username" target="_blank"
+            rel="noopener noreferrer" aria-label="GitHub"></a>
+          <a class="chr-hover" data-chr-footer="LinkedIn" href="https://www.linkedin.com/in/kapil-rajbhar-40593b3b9/"
+            target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"></a>
+          <a class="chr-hover" data-chr-footer="Instagram" href="https://www.instagram.com/kapil.rajwanshi/"
+            target="_blank" rel="noopener noreferrer" aria-label="Instagram"></a>
+        </nav>
+        <nav class="footer-top-col" aria-label="Navigation">
+          <a class="chr-hover" data-chr-footer="Work" href="#projects" data-page-link="work" aria-label="Work"></a>
+          <a class="chr-hover" data-chr-footer="Info" href="#about" data-page-link="info" aria-label="Info"></a>
+          <a class="chr-hover" data-chr-footer="Contact" href="#contact" data-page-link="contact"
+            aria-label="Contact"></a>
+        </nav>
+      </div>
+
+      <!-- Full Body Lion SVG -->
+      <div class="footer-lion-wrap" id="footer-lion-wrap" aria-hidden="true">
+        <svg class="footer-lion-svg" id="footer-lion-svg" viewBox="0 0 1600 700" xmlns="http://www.w3.org/2000/svg"
+          preserveAspectRatio="xMidYMid meet">
+          <defs>
+            <radialGradient id="lionGlow" cx="40%" cy="58%" r="55%">
+              <stop offset="0%" stop-color="#ff3b3f" stop-opacity="0.12" />
+              <stop offset="100%" stop-color="#ff3b3f" stop-opacity="0" />
+            </radialGradient>
+            <linearGradient id="bodyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#1a0505" />
+              <stop offset="100%" stop-color="#0a0202" />
+            </linearGradient>
+          </defs>
+
+          <!-- Ambient glow -->
+          <ellipse cx="580" cy="420" rx="500" ry="300" fill="url(#lionGlow)" />
+
+          <!-- TAIL curling right -->
+          <path
+            d="M830,555 Q935,520 995,455 Q1045,390 1020,330 Q1008,305 985,316 Q1008,348 998,392 Q978,448 928,482 Q868,524 830,565"
+            fill="none" stroke="#ff3b3f" stroke-width="15" stroke-linecap="round" opacity="0.5" />
+          <path
+            d="M830,555 Q935,520 995,455 Q1045,390 1020,330 Q1008,305 985,316 Q1008,348 998,392 Q978,448 928,482 Q868,524 830,565"
+            fill="none" stroke="#0a0202" stroke-width="9" stroke-linecap="round" opacity="0.45" />
+          <!-- Tail tuft -->
+          <path d="M968,292 Q990,275 1010,290 Q1005,320 978,322 Z" fill="#ff3b3f" opacity="0.7" />
+          <path d="M972,298 Q990,284 1005,296 Q1001,316 978,318 Z" fill="#801012" opacity="0.55" />
+          <ellipse cx="990" cy="310" rx="16" ry="12" fill="#ff3b3f" opacity="0.4" transform="rotate(-15,990,310)" />
+
+          <!-- HIND HAUNCHES -->
+          <ellipse cx="700" cy="590" rx="88" ry="58" fill="url(#bodyGrad)" stroke="#ff3b3f" stroke-width="1.3"
+            opacity="0.92" />
+          <ellipse cx="828" cy="600" rx="80" ry="52" fill="url(#bodyGrad)" stroke="#ff3b3f" stroke-width="1.2"
+            opacity="0.88" />
+          <!-- Hind paws -->
+          <ellipse cx="692" cy="643" rx="48" ry="19" fill="#1a0505" stroke="#ff3b3f" stroke-width="1.1"
+            opacity="0.92" />
+          <ellipse cx="822" cy="650" rx="45" ry="17" fill="#1a0505" stroke="#ff3b3f" stroke-width="1.1"
+            opacity="0.88" />
+          <!-- Hind paw toes L -->
+          <ellipse cx="666" cy="649" rx="11" ry="7" fill="#ff3b3f" opacity="0.42" />
+          <ellipse cx="691" cy="654" rx="11" ry="7" fill="#ff3b3f" opacity="0.42" />
+          <ellipse cx="716" cy="649" rx="11" ry="7" fill="#ff3b3f" opacity="0.42" />
+          <!-- Hind paw toes R -->
+          <ellipse cx="798" cy="654" rx="10" ry="7" fill="#ff3b3f" opacity="0.38" />
+          <ellipse cx="822" cy="658" rx="10" ry="7" fill="#ff3b3f" opacity="0.38" />
+          <ellipse cx="846" cy="654" rx="10" ry="7" fill="#ff3b3f" opacity="0.38" />
+
+          <!-- TORSO / BODY -->
+          <path
+            d="M385,485 Q430,442 528,432 Q610,424 705,442 Q788,458 828,494 Q848,524 838,574 Q808,614 756,628 Q704,642 650,634 Q578,622 516,604 Q445,578 408,548 Q372,518 385,485 Z"
+            fill="url(#bodyGrad)" stroke="#ff3b3f" stroke-width="1.5" opacity="0.96" />
+          <!-- Body fur lines -->
+          <path d="M448,494 Q558,478 658,490 Q730,500 790,524" fill="none" stroke="#ff3b3f" stroke-width="1.1"
+            opacity="0.2" />
+          <path d="M438,520 Q548,505 655,516 Q732,526 794,548" fill="none" stroke="#ff3b3f" stroke-width="1"
+            opacity="0.17" />
+          <path d="M440,546 Q535,532 645,542 Q724,550 792,572" fill="none" stroke="#ff3b3f" stroke-width="0.9"
+            opacity="0.14" />
+
+          <!-- FRONT LEGS -->
+          <path d="M424,535 Q409,572 402,618 Q400,647 412,656 Q438,666 460,656 Q473,645 469,618 Q463,580 462,542"
+            fill="url(#bodyGrad)" stroke="#ff3b3f" stroke-width="1.3" opacity="0.96" />
+          <path d="M555,540 Q549,576 547,622 Q544,650 558,658 Q582,668 606,658 Q620,647 617,622 Q611,582 610,545"
+            fill="url(#bodyGrad)" stroke="#ff3b3f" stroke-width="1.3" opacity="0.93" />
+          <!-- Front paws -->
+          <ellipse cx="433" cy="659" rx="40" ry="16" fill="#1a0505" stroke="#ff3b3f" stroke-width="1.1"
+            opacity="0.96" />
+          <ellipse cx="579" cy="663" rx="40" ry="16" fill="#1a0505" stroke="#ff3b3f" stroke-width="1.1"
+            opacity="0.93" />
+          <!-- Front paw toes L -->
+          <ellipse cx="409" cy="664" rx="10" ry="7" fill="#ff3b3f" opacity="0.48" />
+          <ellipse cx="433" cy="668" rx="10" ry="7" fill="#ff3b3f" opacity="0.48" />
+          <ellipse cx="456" cy="664" rx="10" ry="7" fill="#ff3b3f" opacity="0.48" />
+          <!-- Front paw toes R -->
+          <ellipse cx="556" cy="667" rx="10" ry="7" fill="#ff3b3f" opacity="0.44" />
+          <ellipse cx="579" cy="671" rx="10" ry="7" fill="#ff3b3f" opacity="0.44" />
+          <ellipse cx="602" cy="667" rx="10" ry="7" fill="#ff3b3f" opacity="0.44" />
+
+          <!-- NECK connecting head to body -->
+          <path d="M388,315 Q368,368 372,428 Q376,468 418,488 Q468,502 522,494 Q558,445 548,395 Q538,342 512,305 Z"
+            fill="#1a0505" stroke="#ff3b3f" stroke-width="1.2" opacity="0.92" />
+          <!-- Neck fur lines -->
+          <path d="M398,344 Q430,328 468,338" fill="none" stroke="#ff3b3f" stroke-width="1.6" opacity="0.32" />
+          <path d="M394,372 Q428,356 470,365" fill="none" stroke="#ff3b3f" stroke-width="1.3" opacity="0.28" />
+          <path d="M392,400 Q428,385 470,393" fill="none" stroke="#ff3b3f" stroke-width="1.1" opacity="0.23" />
+          <!-- Chest mane lower drape -->
+          <path d="M376,395 Q355,428 364,468 Q396,490 430,480 Q420,445 428,408 Z" fill="#ff3b3f" opacity="0.2" />
+
+          <!-- MANE — back layer -->
+          <path
+            d="M335,165 Q285,208 265,270 Q250,332 265,392 Q286,442 338,465 Q382,478 422,468 Q402,432 396,390 Q386,340 388,288 Q390,238 408,198 Z"
+            fill="#801012" opacity="0.52" />
+          <path
+            d="M660,155 Q728,188 766,244 Q796,295 796,355 Q790,415 762,460 Q732,488 694,492 Q718,456 728,408 Q736,356 728,300 Q720,244 696,198 Z"
+            fill="#801012" opacity="0.52" />
+
+          <!-- MANE — top spikes -->
+          <path
+            d="M388,180 Q400,118 452,96 Q504,80 552,74 Q600,68 646,76 Q696,90 720,140 Q696,110 658,114 Q618,118 578,108 Q538,102 498,110 Q452,124 420,162 Z"
+            fill="#ff3b3f" opacity="0.58" />
+          <path
+            d="M408,185 Q432,126 482,106 Q532,92 580,87 Q628,85 666,102 Q640,92 600,98 Q558,105 518,113 Q474,127 442,160 Z"
+            fill="#ff3b3f" opacity="0.4" />
+
+          <!-- MANE — main body -->
+          <ellipse cx="520" cy="318" rx="200" ry="192" fill="#1a0303" stroke="#ff3b3f" stroke-width="2"
+            opacity="0.94" />
+          <ellipse cx="520" cy="312" rx="170" ry="163" fill="#0f0202" opacity="0.58" />
+
+          <!-- MANE strands left -->
+          <path d="M328,228 Q276,212 256,168 Q296,200 324,222" fill="#ff3b3f" opacity="0.54" />
+          <path d="M314,264 Q256,244 240,200 Q282,234 310,258" fill="#ff3b3f" opacity="0.5" />
+          <path d="M308,302 Q246,288 234,244 Q278,274 305,296" fill="#ff3b3f" opacity="0.47" />
+          <path d="M312,340 Q246,338 234,298 Q278,322 310,336" fill="#ff3b3f" opacity="0.44" />
+          <path d="M320,376 Q255,385 244,352 Q286,366 318,372" fill="#ff3b3f" opacity="0.41" />
+          <path d="M336,408 Q272,428 264,402 Q302,404 338,403" fill="#ff3b3f" opacity="0.38" />
+          <path d="M360,434 Q302,458 302,438 Q330,430 362,426" fill="#ff3b3f" opacity="0.35" />
+
+          <!-- MANE strands right -->
+          <path d="M712,228 Q764,212 784,168 Q744,200 716,222" fill="#ff3b3f" opacity="0.54" />
+          <path d="M726,264 Q784,244 800,200 Q758,234 730,258" fill="#ff3b3f" opacity="0.5" />
+          <path d="M732,302 Q794,288 806,244 Q762,274 735,296" fill="#ff3b3f" opacity="0.47" />
+          <path d="M728,340 Q794,338 806,298 Q762,322 730,336" fill="#ff3b3f" opacity="0.44" />
+          <path d="M720,376 Q785,385 796,352 Q754,366 722,372" fill="#ff3b3f" opacity="0.41" />
+          <path d="M704,408 Q768,428 776,402 Q738,404 702,403" fill="#ff3b3f" opacity="0.38" />
+          <path d="M680,434 Q738,458 738,438 Q710,430 678,426" fill="#ff3b3f" opacity="0.35" />
+
+          <!-- HEAD -->
+          <ellipse cx="520" cy="295" rx="152" ry="146" fill="#1a0505" stroke="#ff3b3f" stroke-width="2"
+            opacity="0.99" />
+          <ellipse cx="520" cy="290" rx="132" ry="126" fill="#100303" opacity="0.66" />
+          <ellipse cx="520" cy="238" rx="68" ry="32" fill="#ff3b3f" opacity="0.06" />
+
+          <!-- EARS -->
+          <path d="M396,194 Q380,146 414,132 Q446,140 440,186 Z" fill="#1a0505" stroke="#ff3b3f" stroke-width="1.4" />
+          <path d="M404,190 Q390,152 416,141 Q440,148 434,182 Z" fill="#ff3b3f" opacity="0.34" />
+          <path d="M644,194 Q660,146 626,132 Q594,140 600,186 Z" fill="#1a0505" stroke="#ff3b3f" stroke-width="1.4" />
+          <path d="M636,190 Q650,152 624,141 Q600,148 606,182 Z" fill="#ff3b3f" opacity="0.34" />
+
+          <!-- BROW RIDGES -->
+          <path d="M420,248 Q454,230 487,242" fill="none" stroke="#ff3b3f" stroke-width="3" stroke-linecap="round"
+            opacity="0.88" />
+          <path d="M553,242 Q584,230 618,248" fill="none" stroke="#ff3b3f" stroke-width="3" stroke-linecap="round"
+            opacity="0.88" />
+
+          <!-- EYES -->
+          <ellipse cx="460" cy="270" rx="31" ry="24" fill="#080202" stroke="#ff3b3f" stroke-width="2" opacity="0.97" />
+          <ellipse cx="460" cy="270" rx="23" ry="18" fill="#ff3b3f" opacity="0.9" />
+          <ellipse cx="460" cy="270" rx="11" ry="14" fill="#060101" />
+          <circle cx="452" cy="262" r="4.5" fill="#fff" opacity="0.92" />
+          <circle cx="465" cy="273" r="2" fill="#fff" opacity="0.45" />
+          <ellipse cx="580" cy="270" rx="31" ry="24" fill="#080202" stroke="#ff3b3f" stroke-width="2" opacity="0.97" />
+          <ellipse cx="580" cy="270" rx="23" ry="18" fill="#ff3b3f" opacity="0.9" />
+          <ellipse cx="580" cy="270" rx="11" ry="14" fill="#060101" />
+          <circle cx="572" cy="262" r="4.5" fill="#fff" opacity="0.92" />
+          <circle cx="585" cy="273" r="2" fill="#fff" opacity="0.45" />
+
+          <!-- NOSE BRIDGE -->
+          <path d="M507,290 Q520,296 533,290 L530,314 Q520,323 510,314 Z" fill="#ff3b3f" opacity="0.22" />
+          <!-- NOSE -->
+          <path d="M494,318 Q520,304 546,318 Q534,342 520,347 Q506,342 494,318 Z" fill="#ff3b3f" opacity="0.82" />
+          <ellipse cx="515" cy="323" rx="8" ry="5" fill="#fff" opacity="0.16" />
+          <ellipse cx="504" cy="333" rx="7" ry="5" fill="#060101" opacity="0.92" />
+          <ellipse cx="536" cy="333" rx="7" ry="5" fill="#060101" opacity="0.92" />
+
+          <!-- MOUTH -->
+          <path d="M496,347 Q508,358 520,354 Q532,358 544,347" fill="none" stroke="#ff3b3f" stroke-width="2.4"
+            stroke-linecap="round" opacity="0.87" />
+          <line x1="520" y1="347" x2="520" y2="363" stroke="#ff3b3f" stroke-width="1.6" opacity="0.52" />
+          <path d="M490,363 Q505,372 520,369 Q535,372 550,363 Q535,378 520,376 Q505,378 490,363 Z" fill="#ff3b3f"
+            opacity="0.52" />
+
+          <!-- WHISKER DOTS -->
+          <circle cx="452" cy="350" r="3" fill="#ff3b3f" opacity="0.68" />
+          <circle cx="436" cy="357" r="3" fill="#ff3b3f" opacity="0.68" />
+          <circle cx="420" cy="364" r="3" fill="#ff3b3f" opacity="0.62" />
+          <circle cx="588" cy="350" r="3" fill="#ff3b3f" opacity="0.68" />
+          <circle cx="604" cy="357" r="3" fill="#ff3b3f" opacity="0.68" />
+          <circle cx="620" cy="364" r="3" fill="#ff3b3f" opacity="0.62" />
+
+          <!-- WHISKERS -->
+          <line x1="455" y1="350" x2="332" y2="334" stroke="#ff3b3f" stroke-width="1.2" opacity="0.42"
+            stroke-linecap="round" />
+          <line x1="448" y1="360" x2="322" y2="355" stroke="#ff3b3f" stroke-width="1.2" opacity="0.4"
+            stroke-linecap="round" />
+          <line x1="448" y1="370" x2="328" y2="379" stroke="#ff3b3f" stroke-width="1.1" opacity="0.34"
+            stroke-linecap="round" />
+          <line x1="585" y1="350" x2="708" y2="334" stroke="#ff3b3f" stroke-width="1.2" opacity="0.42"
+            stroke-linecap="round" />
+          <line x1="592" y1="360" x2="718" y2="355" stroke="#ff3b3f" stroke-width="1.2" opacity="0.4"
+            stroke-linecap="round" />
+          <line x1="592" y1="370" x2="712" y2="379" stroke="#ff3b3f" stroke-width="1.1" opacity="0.34"
+            stroke-linecap="round" />
+
+          <!-- FOREHEAD FUR LINES -->
+          <path d="M487,218 Q504,210 520,208 Q536,210 553,218" fill="none" stroke="#ff3b3f" stroke-width="1.1"
+            opacity="0.28" />
+          <path d="M494,232 Q506,224 520,222 Q534,224 546,232" fill="none" stroke="#ff3b3f" stroke-width="0.9"
+            opacity="0.22" />
+          <!-- CHIN FUR -->
+          <path d="M458,388 Q490,402 520,405 Q550,402 582,388 Q562,414 520,420 Q478,414 458,388 Z" fill="#ff3b3f"
+            opacity="0.19" />
+        </svg>
+      </div>
+
+      <div class="footer-name">
+        <span class="footer-name-luke"><span class="first-letter">K</span>apil</span>
+        <span class="footer-name-baffait-wrap">
+          <span class="footer-name-baffait">Rajbhar</span>
+          <span class="footer-name-dot">.</span>
+        </span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Project Preview Card -->
+  <div class="proj-preview" id="proj-preview" aria-hidden="true">
+    <div class="proj-card" id="proj-card">
+      <div class="proj-meta">
+        <span class="proj-date" id="proj-date">01 2025</span>
+        <span class="proj-label">Preview</span>
+      </div>
+      <img id="proj-cover" src="assets/images/project_zenith.png" alt="" width="1333" height="1000">
+    </div>
+  </div>
+
+  <!-- Custom see project cursor -->
+  <div class="proj-cursor" id="proj-cursor">See project</div>
+
+  <!-- SPA detail transition overlay overlays -->
+  <div class="page-fade" id="page-fade"></div>
+  <div class="flying-title" id="flying-title"></div>
+  <div class="work-transition-overlay" id="work-transition-overlay"></div>
+  <div class="work-flying-text" id="work-flying-text">Work</div>
+
+  <!-- 8. PROJECT DETAIL PANEL (SPA Dynamic View) -->
+  <section class="project-detail" id="project-detail">
+    <div class="detail-back chr-hover magnetic" id="detail-back" data-chr="🡼RETOUR"></div>
+    <div class="detail-info">
+      <div class="detail-title-wrap" id="detail-title-wrap">
+        <h1 class="detail-title" id="detail-title"></h1>
+        <span class="detail-year" id="detail-year"></span>
+      </div>
+      <p class="detail-desc" id="detail-desc"></p>
+      <div class="detail-tags" id="detail-tags"></div>
+
+      <!-- Live Demo & GitHub links -->
+      <div class="detail-links" id="detail-links">
+        <a class="detail-btn cta-btn primary magnetic" id="detail-live-link" href="#" target="_blank"
+          rel="noopener noreferrer">
+          <span>Live Demo</span>
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3" stroke-linecap="round"
+              stroke-linejoin="round" />
+          </svg>
+        </a>
+        <a class="detail-btn cta-btn secondary magnetic" id="detail-git-link" href="#" target="_blank"
+          rel="noopener noreferrer">
+          <span>GitHub Repo</span>
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path
+              d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"
+              stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </a>
+      </div>
+    </div>
+    <div class="detail-gallery-wrap" id="detail-gallery-wrap">
+      <div class="detail-thumbs" id="detail-thumbs">
+        <div class="detail-thumbs-inner" id="detail-thumbs-inner"></div>
+      </div>
+      <div class="detail-selected" id="detail-selected"></div>
+    </div>
+  </section>
+
+  <!-- Side timelines -->
+  <div class="scroll-pct" id="scroll-pct">(0)</div>
+  <div class="scroll-timeline" id="scroll-timeline">
+    <span class="st-label" id="st-label"></span>
+    <div class="st-bar" id="st-bar"></div>
+  </div>
+
+  <!-- Custom Magnetic Cursor -->
+  <div class="custom-cursor">
+    <div class="cursor-dot" id="cursor-dot"></div>
+    <div class="cursor-ring" id="cursor-ring"></div>
+  </div>
+
+  <!-- Main scripts -->
+  <script src="script.js"></script>
+
+</body>
+
+</html>
